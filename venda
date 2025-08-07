@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Imobiliária Exemplo - Site Completo</title>
+  <style>
+    /* Reset básico */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      background-color: #f5f7fa;
+      color: #333;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* Cabeçalho */
+    header {
+      background-color: #004d40; /* verde escuro */
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+
+    nav ul.menu {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    nav ul.menu li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      transition: background-color 0.3s ease;
+    }
+
+    nav ul.menu li a:hover,
+    nav ul.menu li a.ativo {
+      background-color: #00796b; /* verde médio */
+    }
+
+    /* Seções */
+    section {
+      padding: 2rem 0;
+    }
+
+    /* Banner */
+    .banner img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Boas-vindas */
+    .boas-vindas {
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+
+    .boas-vindas h2 {
+      color: #004d40;
+      margin-bottom: 1rem;
+      font-size: 2rem;
+    }
+
+    /* Imóveis em destaque */
+    .imoveis-destaque h2,
+    .historia h2,
+    .missao-visao-valores h2,
+    .equipe h2,
+    .imoveis-venda h2,
+    .imoveis-aluguel h2 {
+      color: #004d40;
+      margin-bottom: 1rem;
+    }
+
+    .cards {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .card {
+      background-color: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 0 8px rgb(0 0 0 / 0.1);
+      width: 300px;
+      display: flex;
+      flex-direction: column;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .card h3 {
+      margin: 1rem 0 0.5rem;
+      color: #00796b;
+    }
+
+    .card p {
+      margin: 0.25rem 0;
+      color: #555;
+    }
+
+    .valor {
+      font-weight: bold;
+      color: #004d40;
+      margin-bottom: 1rem;
+    }
+
+    /* Botões */
+    button {
+      background-color: #00796b;
+      border: none;
+      color: white;
+      padding: 0.5rem 1rem;
+      margin: 0 0 1rem;
+      cursor: pointer;
+      border-radius: 4px;
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+      align-self: center;
+    }
+
+    button:hover {
+      background-color: #004d40;
+    }
+
+    /* Rodapé */
+    footer {
+      background-color: #004d40;
+      color: white;
+      padding: 1rem 0;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    /* Seções específicas */
+    .historia,
+    .missao-visao-valores,
+    .equipe {
+      margin-bottom: 2rem;
+    }
+
+    .missao-visao-valores ul {
+      list-style: disc inside;
+      color: #333;
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .equipe .cards {
+      justify-content: flex-start;
+    }
+
+    /* Grid para imóveis */
+    .grid-imoveis {
+      display: grid;
+      grid-template-columns: repeat(auto-fill,minmax(280px,1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    /* Responsividade básica */
+    @media (max-width: 768px) {
+      nav ul.menu {
+        flex-direction: column;
+        gap: 0.5rem;
+        background-color: #004d40;
+        padding: 1rem;
+      }
+
+      header .container {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .cards {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .card {
+        width: 100%;
+        max-width: 350px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .boas-vindas h2 {
+        font-size: 1.5rem;
+      }
+
+      button {
+        width: 100%;
+      }
+    }
+
+    /* Controle de exibição das seções */
+    main > section {
+      display: none;
+    }
+    main > section:target {
+      display: block;
+    }
+    /* Por padrão, mostra a primeira seção (início) */
+    main > section:first-of-type {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1 class="logo">Imobiliária Exemplo</h1>
+      <nav>
+        <ul class="menu">
+          <li><a href="#inicio" class="ativo" onclick="ativarMenu(event)">Início</a></li>
+          <li><a href="#sobre" onclick="ativarMenu(event)">Sobre Nós</a></li>
+          <li><a href="#imoveis" onclick="ativarMenu(event)">Imóveis</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Página Inicial -->
+    <section id="inicio">
+      <section class="banner">
+        <img src="imagens/banner.jpg" alt="Banner destaque da imobiliária" />
+      </section>
+
+      <section class="boas-vindas">
+        <h2>Bem-vindo à Imobiliária Exemplo</h2>
+        <p>Somos uma empresa comprometida em encontrar o imóvel ideal para você. Atendemos com profissionalismo e transparência.</p>
+      </section>
+
+      <section class="imoveis-destaque">
+        <h2>Imóveis em Destaque</h2>
+        <div class="cards">
+          <article class="card">
+            <img src="imagens/imovel1.jpg" alt="Casa aconchegante" />
+            <h3>Casa Aconchegante</h3>
+            <p>Venda</p>
+            <p class="valor">R$ 450.000</p>
+            <button>Saiba mais</button>
+          </article>
+          <article class="card">
+            <img src="imagens/imovel2.jpg" alt="Apartamento moderno" />
+            <h3>Apartamento Moderno</h3>
+            <p>Aluguel</p>
+            <p class="valor">R$ 1.800 / mês</p>
+            <button>Saiba mais</button>
+          </article>
+          <article class="card">
+            <img src="imagens/imovel3.jpg" alt="Casa com jardim" />
+            <h3>Casa com Jardim</h3>
+            <p>Venda</p>
+            <p class="valor">R$ 550.000</p>
+            <button>Saiba mais</button>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <!-- Sobre nós -->
+    <section id="sobre">
+      <section class="historia">
+        <h2>Nossa História</h2>
+        <p>Fundada em 2005, a Imobiliária Exemplo tem se destacado pelo atendimento personalizado e soluções inovadoras para o mercado imobiliário.</p>
+      </section>
+
+      <section class="missao-visao-valores">
+        <h2>Missão, Visão e Valores</h2>
+        <ul>
+          <li><strong>Missão:</strong> Facilitar a compra, venda e aluguel de imóveis com transparência.</li>
+          <li><strong>Visão:</strong> Ser referência em confiança e qualidade no mercado imobiliário.</li>
+          <li><strong>Valores:</strong> Ética, respeito, compromisso e inovação.</li>
+        </ul>
+      </section>
+
+      <section class="equipe">
+        <h2>Equipe</h2>
+        <div class="cards equipe-cards">
+          <article class="card">
+            <img src="imagens/corretor1.jpg" alt="Corretor João" />
+            <h3>João Silva</h3>
+            <p>Corretor de imóveis</p>
+          </article>
+          <article class="card">
+            <img src="imagens/corretor2.jpg" alt="Corretora Maria" />
+            <h3>Maria Santos</h3>
+            <p>Corretora de imóveis</p>
+          </article>
+          <article class="card">
+            <img src="imagens/corretor3.jpg" alt="Corretor Pedro" />
+            <h3>Pedro Almeida</h3>
+            <p>Corretor de imóveis</p>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <!-- Imóveis -->
+    <section id="imoveis">
+      <section class="imoveis-venda">
+        <h2>Imóveis para Venda</h2>
+        <div class="grid-imoveis">
+          <article class="card">
+            <img src="imagens/imovel1.jpg" alt="Casa Aconchegante" />
+            <h3>Casa Aconchegante</h3>
+            <p>Casa moderna com 3 quartos e amplo jardim.</p>
+            <p><strong>Tipo:</strong> Casa</p>
+            <p><strong>Localização:</strong> São Paulo, SP</p>
+            <p class="valor">R$ 450.000</p>
+            <button>Ver detalhes</button>
+          </article>
+          <article class="card">
+            <img src="imagens/imovel3.jpg" alt="Casa com Jardim" />
+            <h3>Casa com Jardim</h3>
+            <p>Espaçosa casa com jardim e garagem para 2 carros.</p>
+            <p><strong>Tipo:</strong> Casa</p>
+            <p><strong>Localização:</strong> Campinas, SP</p>
+            <p class="valor">R$ 550.000</p>
+            <button>Ver detalhes</button>
+          </article>
+          <article class="card">
+            <img src="imagens/imovel4.jpg" alt="Apartamento Luxuoso" />
+            <h3>Apartamento Luxuoso</h3>
+            <p>Apartamento de alto padrão com vista para o mar.</p>
+            <p><strong>Tipo:</strong> Apartamento</p>
+            <p><strong>Localização:</strong> Santos, SP</p>
+            <p class="valor">R$ 800.000</p>
+            <button>Ver detalhes</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="imoveis-aluguel">
+        <h2>Imóveis para Aluguel</h2>
+        <div class="grid-imoveis">
+          <article class="card">
+            <img src="imagens/imovel2.jpg" alt="Apartamento Moderno" />
+            <h3>Apartamento Moderno</h3>
+            <p>Apartamento com 2 quartos próximo ao centro.</p>
+            <p><strong>Tipo:</strong> Apartamento</p>
+            <p><strong>Localização:</strong> São Paulo, SP</p>
+            <p class="valor">R$ 1.800 / mês</p>
+            <button>Ver detalhes</button>
+          </article>
+          <article class="card">
+            <img src="imagens/imovel5.jpg" alt="Casa para Alugar" />
+            <h3>Casa para Alugar</h3>
+            <p>Casa térrea com 3 quartos em bairro tranquilo.</p>
+            <p><strong>Tipo:</strong> Casa</p>
+            <p><strong>Localização:</strong> Guarulhos, SP</p>
+            <p class="valor">R$ 2.000 / mês</p>
+            <button>Ver detalhes</button>
+          </article>
+          <article class="card">
+            <img src="imagens/imovel6.jpg" alt="Apartamento Compacto" />
+            <h3>Apartamento Compacto</h3>
+            <p>Apartamento compacto ideal para solteiros.</p>
+            <p><strong>Tipo:</strong> Apartamento</p>
+            <p><strong>Localização:</strong> Osasco, SP</p>
+            <p class="valor">R$ 1.200 / mês</p>
+            <button>Ver detalhes</button>
+          </article>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Contato: (11) 99999-9999 | email@imobiliariaexemplo.com</p>
+      <p>Endereço: Rua das Flores, 123, São Paulo - SP</p>
+    </div>
+  </footer>
+
+  <script>
+    // Atualiza a classe ativo do menu de navegação
